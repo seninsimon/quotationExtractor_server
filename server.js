@@ -17,6 +17,10 @@ app.use("/uploads", express.static("uploads"));
 app.use("/api/quotations", quotationRoutes);
 app.use("/api/responses", responseRoutes);
 
+app.get("/", (req, res) => {
+  res.send("Server is running");
+});
+
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("DB Connected"));
 
