@@ -17,6 +17,14 @@ app.use("/uploads", express.static("uploads"));
 app.use("/api/quotations", quotationRoutes);
 app.use("/api/responses", responseRoutes);
 
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "Server is awake",
+    timestamp: new Date()
+  });
+});
+
 app.get("/", (req, res) => {
   res.send("Server is running");
 });
